@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz de Brusque</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app-shell" id="app">
+    <section class="screen screen--active lobby-screen" id="screen-lobby" aria-labelledby="lobby-title">
+      <div class="sky-shapes" aria-hidden="true">
+        <span class="shape shape--sun"></span>
+        <span class="shape shape--cloud shape--cloud-one"></span>
+        <span class="shape shape--cloud shape--cloud-two"></span>
+        <span class="shape shape--star shape--star-one">★</span>
+        <span class="shape shape--star shape--star-two">★</span>
+      </div>
+
+      <div class="home-card">
+        <div class="home-intro">
+          <p class="kicker">Fundação Educacional de Brusque</p>
+          <h1 id="lobby-title">Quiz de Brusque</h1>
+          <p class="hero-text">Crie seu personagem, escolha uma dificuldade e aprenda brincando sobre a nossa cidade.</p>
+
+          <div class="hero-badges" aria-label="Temas do jogo">
+            <span>🏙️ Cidade</span>
+            <span>🎉 Festa</span>
+            <span>🌳 Natureza</span>
+            <span>⚽ Futebol</span>
+          </div>
+
+          <div class="home-difficulty">
+            <h2>Escolha o modo</h2>
+            <div class="difficulty-grid difficulty-grid--home" aria-label="Opções de dificuldade">
+              <button class="difficulty-card difficulty-card--easy" data-difficulty="facil" type="button">
+                <span class="difficulty-icon">😊</span>
+                <strong>Fácil</strong>
+                <small>Bem simples</small>
+              </button>
+
+              <button class="difficulty-card difficulty-card--medium" data-difficulty="medio" type="button">
+                <span class="difficulty-icon">🌈</span>
+                <strong>Médio</strong>
+                <small>Um pouquinho mais atento</small>
+              </button>
+
+              <button class="difficulty-card difficulty-card--hard" data-difficulty="dificil" type="button">
+                <span class="difficulty-icon">⭐</span>
+                <strong>Difícil</strong>
+                <small>Para observar bem</small>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="home-character" aria-label="Personagem atual">
+          <div class="character-card">
+            <div id="avatar-preview-lobby" class="avatar-preview avatar-preview--home"></div>
+            <p class="preview-label">Personagem</p>
+            <p class="preview-name" id="preview-name">Amiguinho</p>
+            <button class="button button--secondary button--wide" id="customize-open-button" type="button">
+              Personalizar
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="modal-overlay" id="customize-modal" aria-hidden="true">
+      <section class="customize-modal" role="dialog" aria-modal="true" aria-labelledby="customize-title">
+        <header class="modal-header">
+          <div>
+            <p class="kicker">Seu personagem</p>
+            <h2 id="customize-title">Personalize seu personagem</h2>
+          </div>
+          <button class="icon-button" id="customize-close-x" type="button" aria-label="Fechar personalização">×</button>
+        </header>
+
+        <div class="modal-body">
+          <div class="modal-preview" aria-label="Prévia do personagem">
+            <div id="avatar-preview-large" class="avatar-preview avatar-preview--modal"></div>
+            <p class="preview-name preview-name--modal" id="modal-preview-name">Amiguinho</p>
+          </div>
+
+          <form class="customize-form" id="avatar-form">
+            <label class="field field--name">
+              <span>Nome do personagem</span>
+              <input id="character-name" type="text" maxlength="18" placeholder="Digite um nome">
+            </label>
+
+            <div class="modal-options-grid">
+              <div class="control-group">
+                <p>Cor da pele</p>
+                <div class="choice-row" id="skin-options"></div>
+              </div>
+
+              <div class="control-group">
+                <p>Cor dos olhos</p>
+                <div class="choice-row" id="eye-options"></div>
+              </div>
+
+              <div class="control-group control-group--hair">
+                <p>Modelo de cabelo</p>
+                <div class="choice-grid" id="hair-style-options"></div>
+              </div>
+
+              <div class="control-group">
+                <p>Cor do cabelo</p>
+                <div class="choice-row" id="hair-color-options"></div>
+              </div>
+
+              <div class="control-group control-group--outfit">
+                <p>Roupa completa</p>
+                <div class="choice-grid choice-grid--outfits" id="outfit-options"></div>
+              </div>
+            </div>
+
+            <button class="button button--primary button--wide" id="customize-done-button" type="button">
+              Concluir
+            </button>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <section class="screen quiz-screen" id="screen-quiz" aria-labelledby="quiz-question">
+      <header class="quiz-topbar">
+        <div class="mini-profile">
+          <div id="avatar-preview-quiz" class="avatar-preview avatar-preview--tiny"></div>
+          <div>
+            <p id="quiz-player-name">Amiguinho</p>
+            <strong id="quiz-difficulty-name">Modo Fácil</strong>
+          </div>
+        </div>
+
+        <div class="quiz-stats" aria-label="Informações da partida">
+          <span id="question-counter">Pergunta 1 de 15</span>
+          <span id="score-counter">Pontuação: 0</span>
+        </div>
+      </header>
+
+      <article class="quiz-card">
+        <div class="question-image-box">
+          <img id="question-image" alt="Imagem da pergunta atual">
+          <div class="image-fallback" id="image-fallback" aria-hidden="true">
+            <span>🖼️</span>
+            <strong>Imagem da pergunta</strong>
+            <small>Coloque a imagem na pasta assets/images</small>
+          </div>
+        </div>
+
+        <div class="question-content">
+          <h2 id="quiz-question">Pergunta do quiz</h2>
+          <div class="answers-area">
+            <div class="answers-grid" id="answers-grid"></div>
+            <div class="feedback-box" id="feedback-box" role="status" aria-live="polite" hidden></div>
+          </div>
+
+          <button class="button button--primary button--wide" id="next-question-button" type="button" disabled>
+            Próxima pergunta
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <section class="screen result-screen" id="screen-result" aria-labelledby="result-title">
+      <div class="result-card">
+        <div class="result-panel result-panel--avatar">
+          <div class="result-avatar-wrap">
+            <div id="avatar-preview-result" class="avatar-preview avatar-preview--result"></div>
+            <span class="result-seal" id="result-seal">🌈</span>
+          </div>
+          <p class="result-name" id="result-player-name">Amiguinho</p>
+        </div>
+
+        <div class="result-panel result-panel--content">
+          <p class="kicker">Fim da brincadeira</p>
+          <h2 id="result-title">Você tentou direitinho! 🌈</h2>
+
+          <div class="result-score-card">
+            <p class="result-score" id="result-score">Você acertou 0 de 15 perguntas</p>
+            <p class="result-points" id="result-points">Pontuação final: 0</p>
+          </div>
+
+          <p class="result-message" id="result-message">Sua aventura terminou com muitos aprendizados!</p>
+
+          <div class="result-actions">
+            <button class="button button--primary" id="play-again-button" type="button">Jogar novamente</button>
+            <button class="button button--secondary" id="back-home-button" type="button">Voltar ao início</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/questions.js"></script>
+  <script src="js/avatar.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
